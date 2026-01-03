@@ -1,0 +1,645 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+:root{
+--bg: linear-gradient(12deg, #7200ee, black 40%, black );
+--cl: white; 
+--fg: black;
+--bc: #7200ff;   
+--n: 0;
+--i: 255;
+}
+::-webkit-scrollbar{
+  background: transparent;
+  width: 3pt;
+}
+::-webkit-scrollbar-track-piece{
+  background: black;
+}
+@keyframes load{
+  from{
+    transform: translateY(50%);
+    position: relative;
+    opacity: 0;
+  }
+  to{
+    transform: translateY(0);
+    position: relative;
+    opacity: 1;
+  }
+}
+@keyframes textload{
+  from{
+   transform: translateX(-50%);
+    position: relative;
+    opacity: 0;
+  }
+  to{
+    transform: translateX(0%);
+    position: relative;
+    opacity: 1;
+  }
+}
+body{
+background: var(--bg);
+background-size: 100% 121%;
+background-repeat: repeat-y;
+color: var(--cl);
+height: 100dvh;
+width: 100%;
+}
+@media screen and ( min-width: 0px ) {
+  body header{
+    display: flex;
+    padding: 2% 1%;
+    width: 98%;
+    margin-bottom: 10vh;
+  }
+  body header h1, body footer h1{
+    font-family: monospace;
+    font-size: 3em;
+    -webkit-text-stroke: 2pt var(--bc);
+    color: transparent;
+    margin-left: 7%;
+    position: relative;
+  }
+  body header h1 output, body footer h1 output{
+    z-index: 5;
+  }
+  body header h1 sub, body footer h1 sub{
+    position: relative;
+    transform: translateX(-200%);
+    left: -45%;
+    -webkit-text-stroke-color: var(--cl);
+    opacity: 0.5;
+    z-index: 4;
+    font-size: 1em;
+    top: 10%;
+  }
+  body header .links{
+    display: flex;
+    width: 60%;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+  }
+  body header .links a{
+    min-width: 5vw;
+    margin: 0 1.5%;
+    text-decoration: none;
+    color: var(--bc);
+    font-size: 12pt;
+    font-family: segoe ui;
+    text-align: center;
+  }
+  body header .links a:hover{
+    color: var(--cl);
+  }
+   body header .links a .line{
+    width: 0;
+    height: 1pt;
+    display: block;
+    transition: 1s;
+    margin-top: 8%;
+    border-radius: 25pt;
+  }
+  body header .links a:hover .line{
+    width: 5vw;
+    height: 3pt;
+    display: block;
+    transition: 500ms;
+    background: var(--cl);
+  }
+  body header button{
+    background: var(--bc);
+    border: none;
+    color: white;
+    padding: 1% 2%;
+    border-radius: 21pt;
+    z-index: 5;
+  }
+  body header button:hover{
+    background: white;
+    color: #7200ee;
+    box-shadow: 0 0 1pt black;
+    cursor: pointer;
+    transition: 1s;
+  }
+  body main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  body main nav:not( body main * nav ){
+    display: flex;
+    flex-direction: column;
+    width: 84%;
+    position: relative;
+  }
+  body main .head h2{
+    font-size: 3vw;
+    max-width: 60%;
+    margin: 2% 0;
+    line-height: 150%;
+    font-family: arial;
+  }
+  body main .head h2 ins{
+    text-decoration: none;
+    color: var(--bc);
+  }
+  body main .head p{
+    color: var(--cl);
+    font-weight: 700;
+    font-family: arial narrow;
+    font-size: 13pt;
+    margin: 2% 0;
+    opacity: 0.5;
+    width: 40%;
+}
+body main .head button{
+    border: none;
+    background: var(--bc);
+    color: white;
+    padding: 1.25% 1%;
+    width: 14%;
+    border-radius: 5pt;
+}
+body main .head button:hover{
+    background: white;
+    color: #7200ee;
+    box-shadow: 0 0 1pt black;
+    cursor: pointer;
+    transition: 1s;
+  }
+body main .head .imageback{
+    background: radial-gradient(circle, transparent 10%, transparent 55%, rgba(var(--n), var(--n), var(--n), 0.8) 10%) center, url(../image/image.png) right;
+    background-size: 100% 100%;
+    display: block;
+    height: 150%;
+    width: 40vh;
+    position: absolute;
+    right: 10%;
+    top: -50%;
+    opacity: 0.8;
+    z-index: 0;
+    transform: scale(1.3);
+}
+.square{
+    justify-content: center;
+    align-items: center;
+    padding: 2% 0;
+    margin: 4% 0 1% 0;
+}
+.square h3{
+    color: var(--bc);
+    font-family: tahoma;
+    opacity: 0.5;
+    font-size: 3em;
+}
+.square div{
+  margin-top: 4vh;
+    display: flex;
+    padding: 2% 0;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+.square div aside i{
+  height: 10vh;
+  width: 10vh;
+  border-radius: 50%;
+  display: block;
+  top: -10%;
+  left: -10%;
+  position: absolute;
+}
+.square div aside{
+  position: relative;
+    border: 1pt solid rgba(var(--i), var(--i), var(--i), 0.8);
+    color: rgba(var(--i), var(--i), var(--i), 0.8);
+    width: 30%;
+    height: 16vh;
+    border-radius: 3pt;
+    padding: 2% 2%;
+    background: rgba(var(--n), var(--n), var(--n), 0.5);
+}
+.square:not(.services) div aside{
+   display: flex;
+    justify-content: end;
+}
+.square div aside:is(:not(:last-child,:first-child)){
+    margin: 0 4.4%;
+}
+.square:not(.services) div aside p{
+  width: 90%;
+  text-align: left;
+  font-size: 14pt;
+  font-family: segoe ui;
+  font-weight: 600;
+}
+.desc div{
+    display: flex;
+    width: 100%;
+    position: relative;
+}
+.desc div .image{
+    background: linear-gradient(12deg,rgba(var(--n), var(--n), var(--n), 0.5),rgba(var(--n), var(--n), var(--n), 0.5)), url(../image/iam1.jpg);
+    background-size: 146% 100%;
+    background-repeat: no-repeat;
+    background-position: left center;
+    height: 42dvh;
+    width: 52dvh;
+    opacity: 1;
+    margin-right: 2%;
+}
+.desc div h4{
+    color: var(--bc);
+    font-size: 1.5vw;
+    margin: 0 0 4% 0;
+    font-family: Arial;
+}
+.desc div p{
+    width: 50vw;
+    text-align: justify;
+    font-family: arial;
+    line-height: 190%;
+    font-size: 14pt;
+    opacity: 0.8;
+    color: var(--bc);
+    padding-bottom: 5vh;
+    font-weight: 600;
+}
+.desc div button{
+    position: absolute;
+    right: 5%;
+    bottom: 0%;
+    border: none;
+    color: var(--cl);
+    background: var(--bc);
+    padding: 1% 2%;
+    width: 10%;
+    border-radius: 5pt;
+}
+.desc p:not( .desc * p ){
+    font-size: 14pt;
+    font-family: tahoma;
+    color: var(--bc);
+    line-height: 200%;
+    opacity: 0.8;
+    text-align: center;
+    margin: 1% 0;
+}
+.square.services aside{
+  overflow: hidden;
+  padding: 1.5% 2.5% 2% 1.5%;
+  border-color: var(--fg);
+  background: var(--fg);
+}
+.square.services div aside:is(:not(:last-child,:first-child)){
+    margin: 0 2.4%;
+}
+.services div{
+  margin-top: 2.6vh;
+}
+.services div aside{
+  height: max-content;
+  padding: 0 4vh 0 8vw;
+  padding-top: 5vh;
+}
+.services.square h3{
+  opacity: 0.8;
+  color: white;
+}
+.square.services p:not(.square div p) {
+  font-family: arial;
+  font-weight: 500;
+  color: var(--cl);
+  opacity: 0.8;
+  margin: 1% 0;
+}
+.services legend{
+  color: var(--cl);
+  font-family: ARIAL;
+  font-size: 1.5em;
+  height: 11vh;
+}
+.services aside p{
+  color: var(--bc);
+  text-align: left;
+  font-size: 14pt;
+  font-family: calibri;
+}
+footer{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 20vh;
+  background: var(--fg);
+  width: 100%;
+  padding: 3% 0 4% 0;
+  background-color: black;
+  border-top: 1pt solid var(--bc);
+}
+body footer h1{
+    position: relative;
+    margin-left: 0;
+}
+body footer div:not(footer * div ){
+  height: 80%;
+  width: 16.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  font-family: tahoma;
+  line-height: 200%;
+  opacity: 0.8;
+}
+body footer div:not(:last-child,:first-child){
+  margin: 0 4%;
+}
+body footer div:first-child p{
+margin: 2% 0;
+font-weight: 600;
+}
+body footer div:first-child span{
+display: flex;
+position: relative;
+margin: 4% 0;
+}
+body footer div:first-child span i{
+  height: 10pt;
+  width: 10pt;
+  border-radius: 50%;
+  background: var(--bc);
+  transform: scale(3);
+  border: 1pt solid var(--fg);
+}
+body footer div:first-child span i:not(:last-child,:first-child){
+  margin: 0 4%;
+}
+body footer div output:not(footer div * output ){
+  margin: 4% 0;
+  padding: 2% 2%;
+  font-weight: 800;
+  letter-spacing: 1pt;
+  border: 1pt solid var(--bc);
+  color: var(--bc);
+  border-radius: 2pt;
+  width: max-content;
+}
+body footer div legend{
+  color: var(--bc);
+  font-weight: 800;
+  font-size: 18pt;
+  margin-bottom: 4%;
+}
+body footer div summary{
+  font-family: tahoma;
+  opacity: 1;
+}
+body header, body nav{
+  animation: load 0.5s linear;
+}
+h1, h2, h3, h4, p, main button{
+  animation: textload 0.8s linear;
+}
+}
+.python{
+  background: url('../image/wpython.png') center;
+  background-size: 140% 140%;
+}
+.def{
+  background: url('../image/wdef.png') center;
+  background-size: 140% 140%;
+}
+.university{
+  background: url('../image/wuniversity.png') center;
+  background-size: 140% 140%;
+}
+@media screen and ( max-width: 900px ) {
+  body header h1{
+    transform: scale(0.7); 
+    margin-left: -3%;
+   }
+  body header h1 sub, body footer h1 sub{
+    transform: translateX(50%);
+    left: -30%;
+    opacity: 0.850;
+    top: 5%;
+    z-index: -10;
+  }
+  body header .links{
+    display: flex;
+    background: #fdfefe;
+    left: -50%;
+    top: 5%;
+    flex-direction: column;
+    position: fixed;
+    width: 30%;
+    z-index:100;
+    padding: 1% 3%;
+    border-radius: 3pt;
+  }
+  body header .links a{
+   font-weight: 600;
+   margin: 2% 0;
+  }
+  body main .head h2{
+    font-size: 7vw;
+    max-width: 90%;
+    line-height: 150%;
+  }
+  body main .head h2 ins{
+    text-decoration: none;
+    color: var(--bc);
+    text-shadow: 0 0 2pt rgba(255, 255, 255, 0.468);
+  }
+  body main .head p{
+    font-family: arial narrow;
+    font-size: 10pt;
+    width: 100%;
+}
+body main .head button{
+    padding: 3% 2%;
+    width: max-content;
+    border-radius: 1pt;
+    margin: 2% 0;
+}
+body main .head button:active{
+    background: white;
+    color: #7200ee;
+    box-shadow: 0 0 1pt black;
+    cursor: pointer;
+    transition: 1s;
+  }
+body main .head .imageback{
+    height: 280%;
+    width: 70vh;
+    right: -5%;
+    position: absolute;
+    top: -70%;
+    opacity: 0.4;
+    z-index: -10;
+    transform: scale(1.3);
+}
+.square{
+    margin: 10vh 0 1% 0;
+}
+.square h3{
+    color: var(--cl);
+    font-family: tahoma;
+    opacity: 1;
+    font-size: 5vw;
+}
+.square div{
+  margin-top: 0.2vh;
+    flex-direction: column;
+    padding: 2% 0;
+}
+.square div aside{
+    width: 88%;
+    margin: 15% 0;
+    height: max-content;
+    padding: 2% 2%;
+    background: rgba(var(--n), var(--n), var(--n), 0.5);
+}
+.desc div{
+    display: flex;
+    flex-direction: column;
+}
+.desc div .image{
+    background-size: 146% 100%;
+    height: 42dvh;
+    width: 80vw;
+    border-radius: 6pt;
+}
+.desc div p{
+    width: 80vw;
+    font-family: calibri;
+    line-height: 100%;
+    text-shadow: 0 0 5pt var(--fg);
+    font-size: 11pt;
+    opacity: 0.6;
+    margin-top: 5vh;
+    transform: scaleY(0.8);
+    position: relative;
+    height: max-content;
+    color: var(--cl);
+}
+
+.desc p:not( .desc * p ){
+    font-size: 11pt;
+    color: var(--bc);
+    line-height: 100%;
+    opacity: 1;
+    text-align: left;
+}
+.square.services aside{
+  border-left: 1pt solid white;
+  border-bottom: 1pt solid white;
+  overflow: hidden;
+  height: max-content;
+  padding: 4% 2.5% 2% 3%;
+  background: var(--fg);
+  margin: 4% 0;
+}
+.square.services div aside:is(:not(:last-child,:first-child)){
+    margin: 4% 0;
+}
+.services div{
+  margin-top: 2.6vh;
+}
+.services div aside{
+  height: 26vh;
+  padding: 0 4vh 0 8vw;
+  padding-top: 5vh;
+}
+.services.square h3{
+  opacity: 0.8;
+  color: white;
+  font-size: 7vw;
+}
+.square.services p:not(.square div p) {
+  font-family: calibri;
+  font-size: 12.45pt;
+  text-align: center;
+  margin: 2% 0;
+}
+.services legend{
+  margin: 4%;
+}
+.services aside p{
+  margin: 4%;
+  color: var(--bc);
+  text-align: left;
+  font-size: 14pt;
+  font-family: calibri;
+}
+footer{
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  height: max-content;
+  background: var(--fg);
+  width: 90%;
+  padding-left: 7vw;
+}
+body footer h1{
+    position: relative;
+    margin-left: 0;
+}
+body footer div:not(footer * div ){
+  height: 80%;
+  width: 90%;
+  display: flex;
+  justify-content: start;
+}
+
+body footer div:first-child span{
+display: flex;
+position: relative;
+margin: 4% 0;
+}
+body footer div:first-child span i{
+  height: 10pt;
+  width: 10pt;
+  border-radius: 50%;
+  background: var(--bc);
+  transform: scale(3);
+  border: 1pt solid var(--fg);
+}
+body footer div:first-child span i:not(:last-child,:first-child){
+  margin: 0 4%;
+}
+body footer div output:not(footer div * output ){
+  margin: 4% 0;
+  padding: 2% 2%;
+  font-weight: 800;
+  letter-spacing: 1pt;
+  border: 1pt solid var(--bc);
+  color: var(--bc);
+  border-radius: 2pt;
+  width: max-content;
+}
+body footer div legend{
+  color: var(--bc);
+  font-weight: 800;
+  font-size: 18pt;
+  margin-bottom: 4%;
+}
+body footer div summary{
+ font-weight: 800;
+} 
+ body header button{
+    background: var(--bc);
+    border: none;
+    color: white;
+    padding: 0.5% 4%;
+    border-radius: 3pt;
+    z-index: 5;
+  } 
+  h1, h2, h3, h4, p, main button{
+  animation: none;
+}
+}
